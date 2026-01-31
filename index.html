@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROxABDULLAH | MUSIC</title>
+
+<!-- Premium music fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+:root{
+--blue:#00c6ff;
+--purple:#9b4dff;
+--pink:#ff4ecd;
+--text:#ffffff;
+--sub:#d6d6f5;
+--glass:rgba(20,20,35,.75);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Sora,Inter,system-ui;
+}
+
+body{
+min-height:100vh;
+background:#05050b;
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--text);
+overflow:hidden;
+}
+
+/* 🌈 MOVING GRADIENT BLOBS */
+.bg{
+position:fixed;
+inset:0;
+z-index:-2;
+overflow:hidden;
+}
+
+.blob{
+position:absolute;
+width:520px;
+height:520px;
+filter:blur(120px);
+opacity:.6;
+animation:float 18s infinite alternate ease-in-out;
+}
+
+.blob.blue{
+background:var(--blue);
+top:-10%;
+left:-10%;
+}
+
+.blob.purple{
+background:var(--purple);
+top:20%;
+right:-15%;
+animation-duration:22s;
+}
+
+.blob.pink{
+background:var(--pink);
+bottom:-20%;
+left:30%;
+animation-duration:26s;
+}
+
+@keyframes float{
+0%{transform:translate(0,0)}
+100%{transform:translate(180px,120px)}
+}
+
+/* 🎵 Equalizer */
+.music-bg{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:16px;
+opacity:.55;
+z-index:-1;
+}
+
+.music-bg span{
+width:18px;
+height:70px;
+border-radius:12px;
+background:linear-gradient(180deg,var(--blue),var(--purple),var(--pink));
+animation:wave 1.1s infinite ease-in-out;
+}
+
+.music-bg span:nth-child(2){animation-delay:.15s}
+.music-bg span:nth-child(3){animation-delay:.3s}
+.music-bg span:nth-child(4){animation-delay:.45s}
+.music-bg span:nth-child(5){animation-delay:.6s}
+
+@keyframes wave{
+0%,100%{height:55px}
+50%{height:160px}
+}
+
+/* 🎧 CARD */
+.card{
+width:94%;
+max-width:440px;
+background:var(--glass);
+backdrop-filter:blur(28px);
+border-radius:32px;
+padding:34px;
+box-shadow:0 40px 120px rgba(0,0,0,.8);
+text-align:center;
+animation:cardFloat 7s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+h1{
+font-size:1.6rem;
+letter-spacing:2px;
+margin-bottom:26px;
+text-transform:uppercase;
+background:linear-gradient(90deg,var(--blue),var(--pink),var(--purple));
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 5s linear infinite;
+}
+
+@keyframes shine{to{background-position:300%}}
+
+.search{
+display:flex;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+padding:8px;
+margin-bottom:22px;
+}
+
+.search input{
+flex:1;
+background:transparent;
+border:none;
+color:#fff;
+padding:14px;
+font-size:.95rem;
+outline:none;
+text-transform:uppercase;
+}
+
+.search button{
+width:52px;
+border:none;
+border-radius:16px;
+background:linear-gradient(135deg,var(--purple),var(--blue));
+color:#fff;
+cursor:pointer;
+transition:.25s;
+}
+
+.search button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px rgba(0,198,255,.8);
+}
+
+.loader{
+display:none;
+width:46px;
+height:46px;
+border:3px solid rgba(255,255,255,.2);
+border-top:3px solid var(--blue);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:28px auto;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.player{display:none;flex-direction:column;align-items:center}
+
+.cover{
+width:250px;
+height:250px;
+border-radius:26px;
+object-fit:cover;
+box-shadow:0 22px 70px rgba(0,0,0,.8);
+margin-bottom:22px;
+}
+
+.song h2{
+font-size:1.25rem;
+text-transform:uppercase;
+}
+
+.song p{
+color:var(--sub);
+font-size:.9rem;
+margin-bottom:20px;
+text-transform:uppercase;
+}
+
+.progress-area{width:100%;margin-bottom:12px}
+
+.progress{
+width:100%;
+appearance:none;
+height:7px;
+background:rgba(255,255,255,.15);
+border-radius:10px;
+}
+
+.progress::-webkit-slider-thumb{
+appearance:none;
+width:16px;
+height:16px;
+background:#fff;
+border-radius:50%;
+box-shadow:0 0 16px var(--blue);
+}
+
+.time{
+display:flex;
+justify-content:space-between;
+font-size:.75rem;
+color:#eee;
+}
+
+/* ▶️ CONTROLS */
+.controls{
+display:flex;
+align-items:center;
+gap:36px;
+margin:26px 0;
+}
+
+.controls button{
+background:none;
+border:none;
+color:#fff;
+cursor:pointer;
+transition:.25s;
+}
+
+.controls button:hover{
+transform:scale(1.2);
+color:var(--pink);
+}
+
+.play{
+width:76px;
+height:76px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--blue),var(--purple));
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 55px rgba(155,77,255,.9);
+}
+
+/* ⬇️ DOWNLOAD */
+.download{
+width:100%;
+padding:16px;
+border-radius:20px;
+border:none;
+background:rgba(255,255,255,.1);
+color:#fff;
+font-weight:600;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+cursor:pointer;
+transition:.3s;
+text-transform:uppercase;
+}
+
+.download:hover{
+background:linear-gradient(135deg,var(--pink),var(--blue));
+box-shadow:0 12px 40px rgba(255,78,205,.9);
+transform:translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="blob blue"></div>
+<div class="blob purple"></div>
+<div class="blob pink"></div>
+</div>
+
+<div class="music-bg">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="card">
+<h1>PROxABDULLAH MUSIC</h1>
+
+<div class="search">
+<input id="q" placeholder="SEARCH SONG OR PASTE LINK">
+<button onclick="searchSong()"><i data-feather="search"></i></button>
+</div>
+
+<div class="loader" id="loader"></div>
+
+<div class="player" id="player">
+<audio id="audio"></audio>
+
+<img id="cover" class="cover">
+
+<div class="song">
+<h2 id="title">TITLE</h2>
+<p id="artist">ARTIST</p>
+</div>
+
+<div class="progress-area">
+<input type="range" id="progress" class="progress" value="0">
+<div class="time">
+<span id="current">0:00</span>
+<span id="total">0:00</span>
+</div>
+</div>
+
+<div class="controls">
+<button onclick="seek(-10)"><i data-feather="rotate-ccw"></i></button>
+<button class="play" onclick="togglePlay()"><i data-feather="play"></i></button>
+<button onclick="seek(10)"><i data-feather="rotate-cw"></i></button>
+</div>
+
+<button class="download" onclick="downloadMp3()">
+<i data-feather="download"></i> DOWNLOAD MP3
+</button>
+</div>
+
+<script>
+feather.replace();
+
+const audio=document.getElementById("audio");
+const loader=document.getElementById("loader");
+const player=document.getElementById("player");
+const progress=document.getElementById("progress");
+const cur=document.getElementById("current");
+const tot=document.getElementById("total");
+
+let dlink="",fname="song";
+
+async function searchSong(){
+const q=document.getElementById("q").value.trim();
+if(!q)return;
+
+player.style.display="none";
+loader.style.display="block";
+
+try{
+const r=await fetch(`https://arslan-apis.vercel.app/download/spotidl?q=${encodeURIComponent(q)}`);
+const d=await r.json();
+if(!d.status)throw 0;
+
+cover.src=d.metadata.thumbnail;
+title.innerText=d.metadata.title.toUpperCase();
+artist.innerText=d.metadata.artist.toUpperCase();
+
+audio.src=d.download.url;
+dlink=d.download.url;
+fname=`${d.metadata.title} - ${d.metadata.artist}`;
+
+loader.style.display="none";
+player.style.display="flex";
+audio.play();
+}catch{
+alert("SONG NOT FOUND");
+loader.style.display="none";
+}
+}
+
+function togglePlay(){audio.paused?audio.play():audio.pause()}
+function seek(s){audio.currentTime+=s}
+
+audio.onloadedmetadata=()=>tot.innerText=format(audio.duration);
+audio.ontimeupdate=()=>{
+progress.value=(audio.currentTime/audio.duration)*100;
+cur.innerText=format(audio.currentTime);
+}
+progress.oninput=()=>audio.currentTime=(progress.value/100)*audio.duration;
+
+function format(sec){
+const m=Math.floor(sec/60);
+const s=Math.floor(sec%60);
+return `${m}:${s<10?"0"+s:s}`;
+}
+
+function downloadMp3(){
+if(dlink) window.open(dlink,"_blank");
+}
+</script>
+
+</body>
+</html>
